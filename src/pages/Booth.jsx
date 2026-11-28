@@ -71,9 +71,9 @@ function StepIndicator({ stepIndex }) {
   );
 }
 
-function PageHeader({ onBack, stepIndex, title, subtitle }) {
+function PageHeader({ onBack, stepIndex, title, subtitle, className = "" }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div className={`mb-6 flex flex-wrap items-center justify-between gap-4 ${className}`}>
       <div className="flex items-center gap-4">
         <button
           type="button"
@@ -424,9 +424,14 @@ export default function Booth() {
 
       return (
         <div className="mx-auto w-full max-w-6xl px-5 py-6 md:px-8">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <PageHeader onBack={handleBack} stepIndex={stepIndex} title={`Foto ${currentSlot} dari ${total}`} />
-            <div className="flex gap-1.5 rounded-full border border-gold-300/25 bg-night-800/60 p-1">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <PageHeader
+              onBack={handleBack}
+              stepIndex={stepIndex}
+              title={`Foto ${currentSlot} dari ${total}`}
+              className="mb-0!"
+            />
+            <div className="mb-6 flex gap-1.5 rounded-full border border-gold-300/25 bg-night-800/60 p-1">
               {(["webcam", "upload"]).map((m) => (
                 <button
                   key={m}
@@ -506,7 +511,7 @@ export default function Booth() {
 
             {/* Sidebar */}
             <div className="space-y-3">
-              <Card className="!p-4">
+              <Card className="p-4!">
                 <h5 className="mb-3 font-display text-xs font-bold uppercase tracking-wider text-gold-300">
                   Progress Foto
                 </h5>
@@ -545,7 +550,7 @@ export default function Booth() {
               </Card>
 
               {state.selectedFrame ? (
-                <Card className="!p-4">
+                <Card className="p-4!">
                   <h5 className="mb-2 font-display text-xs font-bold uppercase tracking-wider text-gold-300">
                     Frame Dipilih
                   </h5>
@@ -564,7 +569,7 @@ export default function Booth() {
                   </div>
                 </Card>
               ) : (
-                <Card className="!p-4">
+                <Card className="p-4!">
                   <p className="text-xs text-paper/50">Tanpa frame.</p>
                 </Card>
               )}
